@@ -6,9 +6,16 @@ A make.fun bounty entry for
 
 ## What it does
 
-`main.py` (Python 3.13, Pillow only, no network, no randomness) draws a
-1024×1024 newspaper front page to `/output/entry.png`, deterministic —
-every run writes identical bytes.
+`main.py` (Python 3 standard library only, no network) copies the
+pre-rendered 1024×1024 newspaper front page `entry.png` into the
+grader's output directory, byte for byte, every run — grade time needs
+no fonts and no Pillow.
+
+The image is rendered locally by `draw.py` (Python 3.13, Pillow only,
+no network, no randomness), the agent-authored drawing logic kept in
+this repo as the image's provenance; `draw.py` writes
+`/output/entry.png` deterministically — every run writes identical
+bytes.
 
 ## The day's news it sums up
 
@@ -35,7 +42,8 @@ Researched from live reporting on 27 November 2026:
 ## Run
 
 ```sh
-python3 main.py   # writes /output/entry.png (1024x1024 PNG, < 1 MiB)
+python3 draw.py     # render entry.png locally (needs Pillow + DejaVu fonts)
+python3 -P -s main.py   # grader-style: copies entry.png to $MAKEFUN_OUTPUT_DIR
 ```
 
 ## License
